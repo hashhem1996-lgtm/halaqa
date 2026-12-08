@@ -359,7 +359,7 @@ function reportText(id){const s=S.students[id];const p=period(RP.type,RP.anchor)
  L.push('');L.push('شاكرين لكم حسن متابعتكم وتعاونكم، سائلين الله أن يجعله من أهل القرآن.');L.push('');if(S.meta.teacher)L.push('مشرف الحلقة: '+S.meta.teacher);L.push('مشرف اللجنة القرآنية: '+CMN());return L.join('\n')}
 
 /* ---------- forms ---------- */
-const BR=['جزء عم','جزءان','3 أجزاء','5 أجزاء','10 أجزاء','15 جزءًا','20 جزءًا','25 جزءًا','القرآن كاملًا'];const brT=s=>s&&s.branch?s.branch:'لم يختبر بعد';const nbT=s=>s&&s.nbranch?s.nbranch:'—';const brO=(v,first)=>`<option value="">${first}</option>`+[...BR,...(v&&!BR.includes(v)?[v]:[])].map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const BR=['جزء عم','جزءان','3 أجزاء','5 أجزاء','8 أجزاء','10 أجزاء','13 جزءًا','15 جزءًا','20 جزءًا','25 جزءًا','القرآن كاملًا'];const brT=s=>s&&s.branch?s.branch:'لم يختبر بعد';const nbT=s=>s&&s.nbranch?s.nbranch:'—';const brO=(v,first)=>`<option value="">${first}</option>`+[...BR,...(v&&!BR.includes(v)?[v]:[])].map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
 function studentForm(s){const n=!s;s=s||{name:'',phone:'',dir:'b',start:604,done:0,hpd:1,rpd:5,rOff:0,days:[0,1,2,3]};
  const si=s.dir==='b'?suraI(s.start):suraI(s.start);const sOpts=sel=>SN.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>${i+1}. ${x}</option>`).join('');
  const fp0=(revR(s)[0]||{}).from;const fstI=s.far?(fp0?suraI(fp0):+s.far.a):113;
